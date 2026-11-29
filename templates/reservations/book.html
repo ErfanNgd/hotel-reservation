@@ -1,0 +1,32 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Book a Room{% endblock %}
+
+{% block content %}
+
+<h2>Book a Room</h2>
+
+<h3>{{ room_type.hotel.name }}</h3>
+
+<p><strong>Room Type:</strong> {{ room_type.title }}</p>
+
+<p><strong>Capacity per Room:</strong> {{ room_type.capacity }}</p>
+
+<p><strong>Price per Night:</strong> {{ room_type.price_per_night }} Toman</p>
+
+<hr>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Confirm Reservation</button>
+</form>
+
+<p>
+    <a href="{% url 'hotels:hotel_search' %}">Back to Search</a>
+</p>
+
+{% endblock %}

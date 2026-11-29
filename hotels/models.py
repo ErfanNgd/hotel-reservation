@@ -43,17 +43,17 @@ class RoomType(models.Model):
 
     title = models.CharField(max_length=100)
 
-    capacity = models.PositiveSmallIntegerField(
+    capacity = models.PositiveIntegerField(
         validators=[MinValueValidator(1)]
     )
 
     price_per_night = models.DecimalField(
-        max_digits=12,
+        max_digits=14,
         decimal_places=0,
         validators=[MinValueValidator(0)]
     )
 
-    total_count = models.PositiveSmallIntegerField(
+    total_count = models.PositiveIntegerField(
         validators=[MinValueValidator(1)]
     )
 
@@ -124,13 +124,13 @@ class DiscountCode(models.Model):
     )
 
     value = models.DecimalField(
-        max_digits=12,
+        max_digits=14,
         decimal_places=0,
         validators=[MinValueValidator(1)]
     )
 
     max_discount = models.DecimalField(
-        max_digits=12,
+        max_digits=14,
         decimal_places=0,
         null=True,
         blank=True,

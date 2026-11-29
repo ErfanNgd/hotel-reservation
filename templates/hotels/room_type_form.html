@@ -1,0 +1,72 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ title }}</h2>
+
+<p><strong>Hotel:</strong> {{ hotel.name }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div>
+        <label for="{{ form.title.id_for_label }}">Room Type Name</label>
+        {{ form.title }}
+        {{ form.title.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.capacity.id_for_label }}">Capacity</label>
+        {{ form.capacity }}
+        {{ form.capacity.errors }}
+    </div>
+
+    <div>
+        <label for="{{ form.price_per_night.id_for_label }}">Price Per Night (Toman)</label>
+        <input
+            type="number"
+            name="price_per_night"
+            id="id_price_per_night"
+            value="{{ form.price_per_night.value|default:'' }}"
+            min="0"
+            step="1"
+        >
+        {{ form.price_per_night.errors }}
+    </div>
+
+    <div>
+    <label for="id_total_count">Total Count</label>
+    <input
+        type="number"
+        name="total_count"
+        id="id_total_count"
+        value="{{ form.total_count.value|default:'' }}"
+        min="1"
+        step="1"
+    >
+    {{ form.total_count.errors }}
+</div>
+
+    <div>
+    <label for="{{ form.description.id_for_label }}">Description</label>
+    {{ form.description }}
+    {{ form.description.errors }}
+</div>
+
+    <h3>Amenities</h3>
+    {{ form.amenities }}
+    {{ form.amenities.errors }}
+
+    <button type="submit">Save Room Type</button>
+</form>
+
+<p>
+    <a href="{% url 'hotels:room_type_list' hotel.pk %}">
+        Back to Room Types
+    </a>
+</p>
+
+{% endblock %}

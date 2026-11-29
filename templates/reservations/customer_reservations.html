@@ -1,0 +1,48 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}My Reservations{% endblock %}
+
+{% block content %}
+
+<h2>My Reservations</h2>
+
+{% if reservations %}
+
+    {% for reservation in reservations %}
+
+        <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 15px;">
+
+            <h3>{{ reservation.room_type.hotel.name }}</h3>
+
+            <p><strong>Room Type:</strong> {{ reservation.room_type.title }}</p>
+            <p><strong>Tracking Code:</strong> {{ reservation.tracking_code }}</p>
+            <p><strong>Check-in:</strong> {{ reservation.check_in }}</p>
+            <p><strong>Check-out:</strong> {{ reservation.check_out }}</p>
+            <p><strong>Rooms:</strong> {{ reservation.rooms_count }}</p>
+            <p><strong>Guests:</strong> {{ reservation.guests_count }}</p>
+            <p><strong>Total Price:</strong> {{ reservation.total_price }} Toman</p>
+            <p><strong>Status:</strong> {{ reservation.get_status_display }}</p>
+
+            {% if reservation.status == 'CONFIRMED' and reservation.check_in > today %}
+
+                <form method="post" action="{% url 'reservations:cancel_reservation' reservation.pk %}">
+                    {% csrf_token %}
+                    <button type="submit">Cancel Reservation</button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>You have no reservations yet.</p>
+
+{% endif %}
+
+<a href="{% url 'hotels:hotel_search' %}">Search Hotels</a>
+
+{% endblock %}

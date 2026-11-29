@@ -1,0 +1,128 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Search Hotels{% endblock %}
+
+{% block content %}
+
+<h2>Find Your Hotel</h2>
+
+<form method="get">
+    {{ form.as_p }}
+    <button type="submit">Search Hotels</button>
+</form>
+
+<hr>
+
+<h2>Search Results</h2>
+
+{% if hotel_results %}
+
+    {% for result in hotel_results %}
+
+        <div style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+
+            <h2>{{ result.hotel.name }}</h2>
+
+            <p>
+                <strong>City:</strong>
+                {{ result.hotel.city }}
+            </p>
+
+            <p>
+                <strong>Address:</strong>
+                {{ result.hotel.address }}
+            </p>
+
+            <p>
+                <strong>Star Rating:</strong>
+                {{ result.hotel.star_rating }}
+            </p>
+
+            <p>{{ result.hotel.description }}</p>
+
+            <hr>
+
+            <h3>Available Room Types</h3>
+
+            {% for item in result.room_types %}
+
+                <div style="padding: 12px; border: 1px solid #eee; margin-bottom: 12px;">
+
+                    <h4>{{ item.room_type.title }}</h4>
+
+                    <p>
+                        <strong>Capacity per Room:</strong>
+                        {{ item.room_type.capacity }} guests
+                    </p>
+
+                    <p>
+                        <strong>Price per Night:</strong>
+                        {{ item.room_type.price_per_night }} Toman
+                    </p>
+
+                    <p>
+                        <strong>Available Rooms:</strong>
+                        {{ item.available_rooms }}
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ item.room_type.description }}
+                    </p>
+
+                    <p><strong>Amenities:</strong></p>
+
+                    {% for amenity in item.room_type.amenities.all %}
+                        {{ amenity.name }}{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        No amenities listed.
+                    {% endfor %}
+
+                    <hr>
+
+                    <a href="{% url 'reservations:create_reservation' item.room_type.id %}?check_in={{ form.check_in.value|urlencode }}&check_out={{ form.check_out.value|urlencode }}&rooms_count={{ form.rooms_count.value|urlencode }}&guests_count={{ form.guests_count.value|urlencode }}">
+                        <button type="button">Book This Room</button>
+                    </a>
+
+                </div>
+
+
+            {% endfor %}
+
+            <hr>
+
+            <h3>Customer Reviews</h3>
+
+            {% for review in result.hotel.reviews.all %}
+
+                <div style="border: 1px solid #eee; padding: 12px; margin-bottom: 10px;">
+
+                    <p><strong>{{ review.user.full_name }}</strong></p>
+
+                    <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+
+                    <p>{{ review.comment }}</p>
+
+                    <small>{{ review.created_at }}</small>
+
+                </div>
+
+            {% empty %}
+
+                <p>No reviews yet.</p>
+
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+
+{% elif request.GET %}
+
+    <p>No available hotels match your search.</p>
+
+{% endif %}
+
+{% endblock %}

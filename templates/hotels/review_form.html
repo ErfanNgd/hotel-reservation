@@ -1,0 +1,21 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Write a Review{% endblock %}
+
+{% block content %}
+
+<h2>Write a Review</h2>
+
+<h3>{{ reservation.room_type.hotel.name }}</h3>
+
+<p><strong>Room Type:</strong> {{ reservation.room_type.title }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Submit Review</button>
+</form>
+
+{% endblock %}

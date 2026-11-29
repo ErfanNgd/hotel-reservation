@@ -1,0 +1,61 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Welcome, {{ user.full_name }}</h2>
+
+<div>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Phone:</strong> {{ user.phone }}</p>
+    <p><strong>Account Type:</strong> {{ user.get_role_display }}</p>
+</div>
+
+<hr>
+
+<h3>Your Dashboard</h3>
+<p>You have successfully logged in to your account.</p>
+
+{% if user.role == 'Manager' %}
+    <hr>
+    <h3>Hotel Management</h3>
+    <p>Manage your hotels and room types.</p>
+    <a href="{% url 'hotels:manager_dashboard' %}">
+        <button type="button">Open Manager Panel</button>
+    </a>
+{% endif %}
+
+<hr>
+
+<h3>Hotel Reservations</h3>
+<p>Search for hotels and find available rooms.</p>
+
+<a href="{% url 'hotels:hotel_search' %}">
+    <button type="button">Search Hotels</button>
+</a>
+
+<hr>
+
+{% if user.role == 'Customer' %}
+
+    <h3>My Reservations</h3>
+    <p>View and manage your hotel reservations.</p>
+
+    <a href="{% url 'reservations:customer_reservations' %}">
+        <button type="button">My Reservations</button>
+    </a>
+
+{% elif user.role == 'Manager' %}
+
+    <h3>Reservation Management</h3>
+    <p>View and manage reservations for your hotels.</p>
+
+    <a href="{% url 'reservations:manager_reservations' %}">
+        <button type="button">Manage Reservations</button>
+    </a>
+
+{% endif %}
+
+{% endblock %}

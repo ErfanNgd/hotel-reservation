@@ -1,0 +1,49 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Room Types{% endblock %}
+
+{% block content %}
+<h2>Room Types - {{ hotel.name }}</h2>
+
+<a href="{% url 'hotels:room_type_create' hotel.pk %}">
+    <button type="button">Add Room Type</button>
+</a>
+
+<hr>
+
+{% if room_types %}
+    {% for room in room_types %}
+        <div style="border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px;">
+            <h3>{{ room.title }}</h3>
+
+            <p><strong>Capacity:</strong> {{ room.capacity }} guests</p>
+            <p><strong>Price per Night:</strong> {{ room.price_per_night }}</p>
+            <p><strong>Total Rooms:</strong> {{ room.total_count }}</p>
+            <p><strong>Description:</strong> {{ room.description }}</p>
+
+            <p><strong>Amenities:</strong></p>
+
+            {% for amenity in room.amenities.all %}
+                <span>{{ amenity.name }}</span>{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                <span>No amenities added.</span>
+            {% endfor %}
+
+            <hr>
+
+            <a href="{% url 'hotels:room_type_edit' hotel.pk room.pk %}">
+                Edit
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No room types have been added yet.</p>
+{% endif %}
+
+<p>
+    <a href="{% url 'hotels:manager_dashboard' %}">
+        Back to Manager Dashboard
+    </a>
+</p>
+{% endblock %}

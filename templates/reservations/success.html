@@ -1,0 +1,26 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Reservation Confirmed{% endblock %}
+
+{% block content %}
+
+<h2>Reservation Confirmed!</h2>
+
+<p>Your reservation has been successfully created.</p>
+
+<p><strong>Tracking Code:</strong> {{ reservation.tracking_code }}</p>
+<p><strong>Hotel:</strong> {{ reservation.room_type.hotel.name }}</p>
+<p><strong>Room Type:</strong> {{ reservation.room_type.title }}</p>
+<p><strong>Check-in:</strong> {{ reservation.check_in }}</p>
+<p><strong>Check-out:</strong> {{ reservation.check_out }}</p>
+<p><strong>Rooms:</strong> {{ reservation.rooms_count }}</p>
+<p><strong>Guests:</strong> {{ reservation.guests_count }}</p>
+<p><strong>Base Price:</strong> {{ reservation.base_price }} Toman</p>
+<p><strong>Discount:</strong> {{ reservation.discount_amount }} Toman</p>
+<p><strong>Total Price:</strong> {{ reservation.total_price }} Toman</p>
+<p><strong>Status:</strong> {{ reservation.get_status_display }}</p>
+
+<a href="{% url 'accounts:dashboard' %}">Back to Dashboard</a>
+
+{% endblock %}
